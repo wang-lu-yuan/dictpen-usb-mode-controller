@@ -22,9 +22,7 @@
 #include <string>
 #include <vector>
 
-#include "AI/JSAI.hpp"
-#include "IME/JSIME.hpp"
-#include "ScanInput/JSScanInput.hpp"
+#include "UsbMode/JSUsbMode.hpp"
 
 using namespace JQUTIL_NS;
 
@@ -33,6 +31,7 @@ static std::vector<std::string> exportList = {
     // "AI",
     // "IME",
     // "ScanInput",
+    "UsbMode",
 };
 
 static int module_init(JSContext *ctx, JSModuleDef *m)
@@ -43,8 +42,7 @@ static int module_init(JSContext *ctx, JSModuleDef *m)
     // env->setModuleExport("IME", createIME(env.get()));
     // env->setModuleExport("ScanInput", createScanInput(env.get()));
 
-    // Add your own module exports here, e.g.:
-    // env->setModuleExport("MyModule", createMyModule(env.get()));
+    env->setModuleExport("UsbMode", createUsbMode(env.get()));
 
     env->setModuleExportDone(JS_UNDEFINED, exportList);
     return 0;
